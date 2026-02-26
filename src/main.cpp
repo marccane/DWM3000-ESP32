@@ -1,4 +1,4 @@
-#define SIMPLE_RX // the main function to be run
+#define SIMPLE_TX // the main function to be run
 
 #ifdef SIMPLE_TX
     #include "simple_tx.h"

@@ -2,8 +2,8 @@
 #include <iostream>
 #include <bitset>
 
-const int PIN_CSN = 5;
-const int PIN_RST = 25;
+const int PIN_CSN = 10;
+const int PIN_RST = 9;
 
 DWM3000 dw(PIN_CSN);
 DWM3000Config config = {
@@ -34,8 +34,12 @@ static byte txMsg[10] = {0xC5, 0, 'D', 'E', 'C', 'A', 'W', 'A', 'V', 'E'};
 void setup() {
     Serial.begin(9600);
     SPI.begin();
+    delay(3000);
 
     dw.initialize(PIN_RST);
+    char buff[100];
+    dw.getPrintableDevID(buff);
+    Serial.println(buff);
     dw.configure(&config);
     dw.configureRFTX(&txConfig);
 
@@ -52,6 +56,7 @@ void setup() {
 }
 
 void loop() {
+    Serial.println("enviant\n");
     dw.setTransmitData(FRAME_LENGTH, txMsg, 1, true); //REVISAR, "1" COPIAT DELS ALTRES USOS!
     dw.startTransmit(false, false);
 

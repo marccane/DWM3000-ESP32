@@ -517,7 +517,7 @@ uint64_t DWM3000::read64bitReg(byte address, int offset) {
 
 void DWM3000::reset(int rstPin) {
     digitalWrite(rstPin, LOW);
-    pinMode(rstPin, OUTPUT_OPEN_DRAIN);
+    pinMode(rstPin, OUTPUT_OPENDRAIN);
     delay(2);
     digitalWrite(rstPin, HIGH);
     delay(5);

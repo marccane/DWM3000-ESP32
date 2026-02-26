@@ -52,7 +52,7 @@ void setup() {
 }
 
 void loop() {
-    dw.setTransmitData(FRAME_LENGTH, txMsg, false);
+    dw.setTransmitData(FRAME_LENGTH, txMsg, 1, true); //REVISAR, "1" COPIAT DELS ALTRES USOS!
     dw.startTransmit(false, false);
 
     while (!(dw.read32bitReg(GEN_CFG_AES_0, SYS_STATUS) & 0x80)) {};
